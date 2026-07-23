@@ -31,8 +31,38 @@ function doPost(e) {
   }
 }
 
-function doGet() {
-  return jsonResponse_({ success: true, message: "Finance API is available." });
+function doGet(e) {
+  try {
+    if (e?.parameter?.action === "transactions") {
+      return jsonResponse_({ success: true, transactions: getTransactions_() });
+    }
+    return jsonResponse_({ success: true, message: "Finance API is available." });
+  } catch (error) {
+    console.error(error);
+    return jsonResponse_({
+      success: false,
+      error: error instanceof Error ? error.message : "Unable to load transactions."
+    });
+  }
+}
+
+function getTransactions_() {
+  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
+  if (!sheet) throw new Error(`Sheet \"${SHEET_NAME}\" was not found.`);
+
+  const lastRow = sheet.getLastRow();
+  if (!lastRow) return [];
+
+  const rows = sheet.getRange(1, 1, lastRow, COLUMNS.length).getValues();
+  const firstRowIsHeader = COLUMNS.every((column, index) => String(rows[0][index] || "").trim() === column);
+
+  return rows
+    .slice(firstRowIsHeader ? 1 : 0)
+    .filter((row) => row.some((value) => value !== "" && value !== null))
+    .map((row) => COLUMNS.reduce((transaction, column, index) => {
+      transaction[column] = row[index];
+      return transaction;
+    }, {}));
 }
 
 function parseRequest_(e) {

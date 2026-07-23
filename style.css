@@ -11,3 +11,14 @@ input,select,textarea { width:100%;border:1px solid var(--border);border-radius:
 .save-button { width:100%;margin-top:26px;border:0;border-radius:11px;padding:13px 18px;background:var(--primary);color:#fff;font-weight:700;cursor:pointer;transition:background .16s,transform .16s; }.save-button:hover { background:var(--primary-hover); }.save-button:active { transform:translateY(1px); }.save-button:disabled { cursor:wait;opacity:.7; }
 .form-message { margin:0 0 20px;padding:12px 14px;border-radius:10px;line-height:1.4;font-size:.92rem; }.form-message.success { background:var(--success-bg);color:var(--success-text); }.form-message.error { background:var(--error-bg);color:var(--error-text); }
 @media (max-width:440px) { .page-shell { padding:16px 12px; }.finance-card { padding:22px 18px;border-radius:14px; }.form-grid { grid-template-columns:1fr; }.form-field-wide { grid-column:auto; } }
+
+select[aria-invalid="true"] { border-color:var(--error-text); }
+.visually-hidden { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+
+.transactions-card { margin-top:24px;max-width:760px; }
+h2 { margin:0;font-size:clamp(1.4rem,5vw,1.7rem);letter-spacing:-.03em; }
+.transaction-controls { display:grid;gap:16px; }.period-grid,.filter-grid { gap:14px 16px; }
+.quick-periods { display:flex;flex-wrap:wrap;gap:8px; }.quick-periods button { border:1px solid var(--border);border-radius:999px;padding:8px 12px;background:#fff;color:var(--text);font-weight:650;cursor:pointer; }.quick-periods button:hover,.quick-periods button:focus { border-color:var(--primary);color:var(--primary); }
+.summary-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 16px; }.summary-item { min-width:0;padding:14px;border-radius:12px;background:#f4f7f5; }.summary-item span { display:block;margin-bottom:5px;color:var(--muted);font-size:.78rem;font-weight:650; }.summary-item strong { display:block;font-size:.95rem;overflow-wrap:anywhere; }
+.transaction-list { border-top:1px solid var(--border); }.transaction-item { display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 2px;border-bottom:1px solid var(--border); }.transaction-item strong { display:block; }.transaction-item p { margin:4px 0 0;color:var(--muted);font-size:.87rem; }.amount { flex:0 0 auto;text-align:right; }.income { color:var(--success-text); }.expense { color:var(--text); }.empty-state { margin:0;padding:22px 0;color:var(--muted);text-align:center; }
+@media (max-width:440px) { .summary-grid { grid-template-columns:1fr; }.transaction-item { align-items:flex-start; }.amount { font-size:.9rem; } }

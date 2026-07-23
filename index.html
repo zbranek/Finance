@@ -20,9 +20,9 @@
           <div class="form-grid">
             <div class="form-field"><label for="transactionDate">Date</label><input id="transactionDate" name="date" type="date" required /></div>
             <fieldset class="form-field type-fieldset"><legend>Transaction type</legend><div class="radio-group"><label class="radio-option"><input type="radio" name="type" value="Income" /><span>Income</span></label><label class="radio-option"><input type="radio" name="type" value="Expense" checked /><span>Expense</span></label></div></fieldset>
-            <div class="form-field"><label for="account">Account</label><select id="account" name="account"><option value="Cash">Cash</option><option value="Card">Card</option><option value="Revolut">Revolut</option></select></div>
-            <div class="form-field"><label for="merchant">Merchant / source <span aria-hidden="true">*</span></label><input id="merchant" name="merchant" type="text" autocomplete="organization" placeholder="e.g. Lidl" required /></div>
-            <div class="form-field"><label for="category">Category <span aria-hidden="true">*</span></label><input id="category" name="category" type="text" placeholder="e.g. Food" required /></div>
+            <div class="form-field"><label for="account">Account</label><select id="account" name="account"><option value="Cash">Cash</option><option value="Card">Card</option><option value="Revolut">Revolut</option><option value="Savings">Savings</option></select></div>
+            <div class="form-field"><label for="merchant">Merchant / source <span aria-hidden="true">*</span></label><input id="merchant" name="merchant" type="text" list="merchantSuggestions" autocomplete="organization" placeholder="e.g. Lidl" required /><datalist id="merchantSuggestions"></datalist></div>
+            <div class="form-field"><label for="category">Category <span aria-hidden="true">*</span></label><select id="category" name="category" required aria-describedby="categoryHint"></select><span id="categoryHint" class="visually-hidden">Available categories change according to the selected transaction type.</span></div>
             <div class="form-field"><label for="tag">Tag</label><input id="tag" name="tag" type="text" placeholder="e.g. Family" /></div>
             <div class="form-field"><label for="amount">Amount <span aria-hidden="true">*</span></label><input id="amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required /></div>
             <div class="form-field"><label for="currency">Currency</label><select id="currency" name="currency"><option value="CZK">CZK</option><option value="EUR">EUR</option></select></div>
@@ -30,6 +30,37 @@
           </div>
           <button id="saveButton" class="save-button" type="submit">Save transaction</button>
         </form>
+      </section>
+      <section class="finance-card transactions-card" aria-labelledby="transactions-title">
+        <header class="card-header">
+          <p class="eyebrow">Overview</p>
+          <h2 id="transactions-title">Transactions</h2>
+          <p class="subtitle">Review saved transactions for a selected period.</p>
+        </header>
+        <div id="transactionsMessage" class="form-message" role="alert" aria-live="polite" hidden></div>
+        <div class="transaction-controls">
+          <div class="form-grid period-grid">
+            <div class="form-field"><label for="filterFrom">From</label><input id="filterFrom" type="date" /></div>
+            <div class="form-field"><label for="filterTo">To</label><input id="filterTo" type="date" /></div>
+          </div>
+          <div class="quick-periods" aria-label="Quick date ranges">
+            <button type="button" data-period="this-month">This month</button>
+            <button type="button" data-period="last-month">Last month</button>
+            <button type="button" data-period="this-year">This year</button>
+          </div>
+          <div class="form-grid filter-grid">
+            <div class="form-field"><label for="filterType">Type</label><select id="filterType"></select></div>
+            <div class="form-field"><label for="filterCategory">Category</label><select id="filterCategory"></select></div>
+            <div class="form-field"><label for="filterTag">Tag</label><select id="filterTag"></select></div>
+            <div class="form-field"><label for="filterAccount">Account</label><select id="filterAccount"></select></div>
+          </div>
+        </div>
+        <div class="summary-grid" aria-label="Period summary">
+          <div class="summary-item"><span>Income</span><strong id="summaryIncome">—</strong></div>
+          <div class="summary-item"><span>Expenses</span><strong id="summaryExpenses">—</strong></div>
+          <div class="summary-item"><span>Balance</span><strong id="summaryBalance">—</strong></div>
+        </div>
+        <div id="transactionList" class="transaction-list" aria-live="polite"></div>
       </section>
     </main>
     <script src="app.js"></script>
